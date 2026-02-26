@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* --- HEADER --- */
+header {
+  background-color: white;
+  padding: 10px 30px;
+  height: 80px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header img {
+  height: 60px;
+}
+
+/* --- NAV --- */
+nav {
+  background-color: #0b1d85;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kontejner za linkove */
+.nav-links {
+  display: flex;
+  gap: 20px; /* razmak između linkova */
+}
+
+/* Pojedinačni link */
+.nav-item {
+  position: relative;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  padding: 10px 15px;
+  transition: background 0.3s ease;
+   text-decoration: none;
+}
+
+.nav-item:hover {
+  background-color: #162bb5;
+}
+
+/* Dropdown meni */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #162bb5;
+  min-width: 180px;
+  border-radius: 6px;
+  z-index: 999;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Linkovi unutar dropdowna */
+.dropdown-content a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  text-align: left;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.dropdown-content a:hover {
+  background-color: #0b1d85;
+}
+
+/* Hover prikazuje dropdown */
+.nav-item:hover .dropdown-content {
+  display: block;
+}
+footer {
+  background-color: #1e1e1e;    /* tamna podloga za kontrast sa bijelim headerom */
+  color: white;
+  padding: 40px 30px;
+  margin-top: 40px;
+}
+
+footer .footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+footer .footer-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+footer h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  border-left: 4px solid #2196f3; 
+  padding-left: 10px;
+}
+
+footer p, footer a {
+  color: #dddddd;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+footer a:hover {
+  color: white;
+}
+
+footer .socials img {
+  height: 28px;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+footer .socials img:hover {
+  transform: scale(1.1);
+}
+
+footer .footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #aaaaaa;
+}
+  
+</style>
+</head>
+
+<body>
+<header>
+  <img src="slika1.png" alt="logo">
+  <div>
+    <a href="https://www.facebook.com/p/UM-Centar-omladinskog-razvoja-Lukavac-61572975896391/">
+      <img src="slika3.png" height="40px">
+    </a>
+    <a href="https://www.instagram.com/corlukavac?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">
+      <img src="slika2.png" height="40px">
+    </a>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-links">
+    <div class="nav-item">Novosti</div>
+
+   <div class="nav-item">
+      Ko smo mi
+      <div class="dropdown-content">
+        <a href="stranica3.html">O nama</a>
+        <a href="stranica2.html">Naš tim</a>
+      </div>
+    </div>
+
+    <a href="stranica4.html" class="nav-item">Projekti</a>
+    <div class="nav-item">Kontakt</div>
+    <a href="stranica8.html" class="nav-item">Zakoni</a>
+        <a href="stranica5.html" class="nav-item">Naši partneri</div>
+
+  </div>
+</nav>
+<div style="margin-left: 40px; font-family: 'Poppins', sans-serif; color:#232B38";>
+  <h1>MISIJA</h1>
+  <p>Misija Centra omladinskog razvoja Lukavac je osnaživanje mladih kroz obrazovanje, aktivno učešće u zajednici i stvaranje prilika za lični, društveni i profesionalni razvoj.
+Kroz kvalitetne programe, mentorstva, volonterske aktivnosti i partnerske inicijative, radimo na tome da mladi postanu samostalni, kreativni i društveno odgovorni pojedinci koji doprinose pozitivnim promjenama u svojoj sredini.</p>
+<hr>
+  <h1>VIZIJA</h1>
+  <p>Vizija organizacije je izgradnja društva u kojem mladi ljudi imaju jednake prilike, snažnu podršku zajednice i prostor da razvijaju svoje potencijale.
+Težimo tome da Lukavac postane grad u kojem je svako mlado lice priznato kao važan nosilac društvenog napretka — grad inovativnih ideja, aktivnih građana i održivog razvoja koji potiče mlade da ostanu, stvaraju i napreduju.
+</p>
+<hr>
+   <h1>OPIS DJELOVANJA</h1>
+   <p>Centar omladinskog razvoja Lukavac djeluje kroz širok spektar aktivnosti usmjerenih na poboljšanje kvaliteta života mladih, uključujući:
+
+Neformalno obrazovanje (treninzi, radionice, edukativni kampovi)
+
+Volonterske programe i društveni aktivizam
+
+Psihosocijalnu podršku mladima
+
+Projekte zapošljivosti i profesionalnog osnaživanja
+
+Međunarodne omladinske razmjene i saradnje
+
+Kulturne, sportske i ekološke aktivnosti
+
+Zagovaranje i kreiranje lokalnih politika za mlade
+
+Organizacija djeluje kao most između mladih, obrazovnih institucija, lokalne zajednice i partnera u zemlji i inostranstvu, stvarajući dugoročne programe koji doprinose razvoju zdravog, aktivnog i odgovornog društva.
+</p><hr></div>
+
+<footer>
+  <div class="footer-content">
+
+    <div class="footer-section">
+      <h3>O nama</h3>
+      <p>
+        Centar omladinskog razvoja Lukavac radi na razvoju mladih, aktivizmu i unapređenju zajednice.
+      </p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Brzi linkovi</h3>
+      <a href="#">Početna</a><br>
+      <a href="#">Projekti</a><br>
+      <a href="#">O nama</a><br>
+      <a href="#">Kontakt</a>
+	   <a href="stranica8.html" class="nav-item">Zakoni</a>
+
+    </div>
+
+    <div class="footer-section">
+      <h3>Pratite nas</h3>
+      <div class="socials">
+        <a href="https://www.facebook.com/p/UM-Centar-omladinskog-razvoja-Lukavac-61572975896391/">
+          <img src="slika3.png" alt="Facebook">
+        </a>
+        <a href="https://www.instagram.com/corlukavac">
+          <img src="slika2.png" alt="Instagram">
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Centar omladinskog razvoja Lukavac — Sva prava zadržana.
+  </div>
+</footer>
+
+</body>
+</html>

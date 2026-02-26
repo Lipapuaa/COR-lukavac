@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontakt – COR Lukavac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0b1d85;--accent:#f5c842;--dark:#0d0d0d;--white:#f8f7f3;--border:rgba(255,255,255,.08);}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;cursor:none;min-height:100vh;}
+  .cursor{width:12px;height:12px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+  .cursor-follower{width:36px;height:36px;border:1.5px solid rgba(245,200,66,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease;}
+  .cursor.hovered{width:20px;height:20px;background:white;mix-blend-mode:difference;}
+  .cursor-follower.hovered{width:56px;height:56px;border-color:var(--accent);}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(13,13,13,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05);}
+  header img:first-child{height:52px;}
+  header .socials a img{height:32px;margin-left:12px;filter:brightness(0) invert(1);opacity:.7;transition:opacity .3s,transform .3s;}
+  header .socials a img:hover{opacity:1;transform:scale(1.15);}
+  nav{position:fixed;top:84px;left:0;right:0;z-index:999;display:flex;justify-content:center;}
+  .nav-links{display:flex;gap:4px;background:rgba(11,29,133,.9);backdrop-filter:blur(20px);border-radius:50px;padding:6px;border:1px solid rgba(255,255,255,.1);}
+  .nav-item{position:relative;color:white;padding:8px 20px;border-radius:40px;cursor:pointer;font-size:14px;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:background .3s,color .3s;white-space:nowrap;}
+  .nav-item:hover,.nav-item.active{background:var(--accent);color:var(--dark);}
+  .dropdown-content{display:none;position:absolute;top:calc(100% + 10px);left:0;background:rgba(13,13,13,.95);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);min-width:180px;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4);}
+  .dropdown-content a{display:block;color:white;text-decoration:none;padding:12px 20px;font-size:14px;transition:background .2s,color .2s;border-bottom:1px solid rgba(255,255,255,.05);}
+  .dropdown-content a:last-child{border-bottom:none;}
+  .dropdown-content a:hover{background:var(--accent);color:var(--dark);}
+  .nav-item:hover .dropdown-content{display:block;animation:dropIn .2s ease;}
+  @keyframes dropIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+
+  /* PAGE HERO */
+  .page-hero{
+    min-height:50vh;padding-top:180px;padding-bottom:80px;
+    padding-left:40px;padding-right:40px;
+    background:linear-gradient(135deg,#0d0d0d 0%,#0b1d85 100%);
+    position:relative;overflow:hidden;display:flex;align-items:flex-end;
+  }
+  .page-hero::before{
+    content:'';position:absolute;
+    top:-200px;right:-200px;
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,200,66,.15) 0%,transparent 70%);
+    animation:pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+  .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2;width:100%;}
+  .page-hero p{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+  .page-hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,8vw,96px);line-height:.95;}
+
+  /* MAIN CONTENT */
+  .contact-section{padding:100px 40px;max-width:1200px;margin:0 auto;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+
+  /* INFO SIDE */
+  .contact-info{}
+  .contact-info h2{font-family:'Syne',sans-serif;font-weight:800;font-size:40px;margin-bottom:16px;}
+  .contact-info p{color:rgba(255,255,255,.6);line-height:1.7;font-size:16px;margin-bottom:48px;}
+  .contact-items{display:flex;flex-direction:column;gap:24px;}
+  .contact-item{
+    display:flex;align-items:flex-start;gap:20px;
+    padding:24px;border:1px solid var(--border);border-radius:16px;
+    transition:border-color .3s,background .3s;
+    opacity:0;transform:translateX(-20px);
+    transition:opacity .6s ease,transform .6s ease,border-color .3s,background .3s;
+  }
+  .contact-item.visible{opacity:1;transform:translateX(0);}
+  .contact-item:nth-child(2){transition-delay:.1s;}
+  .contact-item:nth-child(3){transition-delay:.2s;}
+  .contact-item:hover{border-color:var(--accent);background:rgba(245,200,66,.04);}
+  .contact-icon{
+    width:48px;height:48px;border-radius:12px;
+    background:var(--navy);display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-size:20px;
+  }
+  .contact-item-text h4{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:6px;letter-spacing:.05em;}
+  .contact-item-text p{color:rgba(255,255,255,.5);font-size:15px;}
+  .contact-item-text a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;}
+  .contact-item-text a:hover{color:var(--accent);}
+
+  /* SOCIALS */
+  .social-links{display:flex;gap:12px;margin-top:40px;}
+  .social-btn{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 20px;border:1px solid var(--border);border-radius:50px;
+    text-decoration:none;color:white;font-size:14px;font-weight:500;
+    transition:all .3s ease;
+  }
+  .social-btn img{height:20px;filter:brightness(0) invert(1);}
+  .social-btn:hover{background:var(--accent);color:var(--dark);border-color:var(--accent);}
+  .social-btn:hover img{filter:brightness(0);}
+
+  /* FORM SIDE */
+  .contact-form-wrap{
+    position:sticky;top:160px;
+  }
+  .form-card{
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--border);
+    border-radius:24px;padding:48px;
+    opacity:0;transform:translateY(30px);
+    transition:opacity .8s ease,transform .8s ease;
+  }
+  .form-card.visible{opacity:1;transform:translateY(0);}
+  .form-card h3{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;margin-bottom:8px;}
+  .form-card p{color:rgba(255,255,255,.5);font-size:14px;margin-bottom:32px;}
+  .form-group{margin-bottom:20px;}
+  .form-group label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px;}
+  .form-group input,.form-group textarea,.form-group select{
+    width:100%;background:rgba(255,255,255,.05);
+    border:1px solid var(--border);border-radius:12px;
+    padding:14px 18px;color:white;font-family:'DM Sans',sans-serif;
+    font-size:15px;outline:none;
+    transition:border-color .3s,background .3s;
+    resize:none;
+  }
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+    border-color:var(--accent);background:rgba(245,200,66,.04);
+  }
+  .form-group textarea{height:120px;}
+  .form-group select option{background:#1a1a1a;color:white;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .submit-btn{
+    width:100%;padding:16px;border-radius:50px;
+    background:var(--accent);color:var(--dark);
+    font-family:'Syne',sans-serif;font-weight:800;
+    font-size:16px;letter-spacing:.04em;
+    border:none;cursor:none;
+    transition:all .3s ease;position:relative;overflow:hidden;
+  }
+  .submit-btn::before{
+    content:'';position:absolute;inset:0;
+    background:white;transform:translateX(-100%) skewX(-15deg);
+    transition:transform .4s ease;
+  }
+  .submit-btn:hover::before{transform:translateX(100%) skewX(-15deg);}
+  .submit-btn span{position:relative;z-index:1;}
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(245,200,66,.3);}
+
+  /* SUCCESS STATE */
+  .form-success{
+    display:none;text-align:center;padding:40px 20px;
+  }
+  .form-success .checkmark{font-size:60px;margin-bottom:16px;}
+  .form-success h3{font-family:'Syne',sans-serif;font-size:28px;margin-bottom:8px;}
+  .form-success p{color:rgba(255,255,255,.5);}
+
+  /* FOOTER */
+  footer{background:#080808;padding:80px 40px 40px;border-top:1px solid rgba(255,255,255,.05);}
+  .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.07);}
+  .footer-brand p{color:rgba(255,255,255,.5);line-height:1.7;margin-top:16px;max-width:300px;}
+  .footer-brand img{height:48px;filter:brightness(0) invert(1);opacity:.8;}
+  footer h4{font-family:'Syne',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+  footer a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:15px;margin-bottom:10px;transition:color .2s;}
+  footer a:hover{color:white;}
+  .footer-socials{display:flex;gap:12px;margin-top:8px;}
+  .footer-socials a img{height:28px;filter:brightness(0) invert(1);opacity:.5;transition:opacity .3s,transform .3s;display:block;margin:0;}
+  .footer-socials a:hover img{opacity:1;transform:scale(1.1);}
+  .footer-bottom{max-width:1200px;margin:30px auto 0;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.2);font-size:13px;}
+  .footer-bottom span{color:var(--accent);}
+
+  .page-transition{position:fixed;inset:0;z-index:99999;background:var(--navy);transform:translateY(100%);pointer-events:none;}
+  .page-transition.enter{animation:slideUp .5s ease forwards;}
+  .page-transition.exit{animation:slideDown .5s ease forwards;}
+  @keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+  @keyframes slideDown{from{transform:translateY(0);}to{transform:translateY(-100%);}}
+
+  @media(max-width:900px){
+    .contact-grid{grid-template-columns:1fr;gap:60px;}
+    .contact-form-wrap{position:static;}
+    .form-card{padding:32px 24px;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:40px;}
+    .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<div class="page-transition" id="pageTransition"></div>
+
+<header>
+  <img src="slika1.png" alt="COR Lukavac">
+  <div class="socials">
+    <a href="https://www.facebook.com/p/UM-Centar-omladinskog-razvoja-Lukavac-61572975896391/" target="_blank"><img src="slika3.png" alt="Facebook"></a>
+    <a href="https://www.instagram.com/corlukavac" target="_blank"><img src="slika2.png" alt="Instagram"></a>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-links">
+    <a href="stranica6.html" class="nav-item">Novosti</a>
+    <div class="nav-item">Ko smo mi
+      <div class="dropdown-content">
+        <a href="stranica3.html">O nama</a>
+        <a href="stranica2.html">Naš tim</a>
+      </div>
+    </div>
+    <a href="stranica4.html" class="nav-item">Projekti</a>
+    <a href="stranica7.html" class="nav-item active">Kontakt</a>
+     <a href="stranica8.html" class="nav-item">Zakoni</a>
+    <a href="stranica5.html" class="nav-item">Naši partneri</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p>Javi nam se!</p>
+    <h1>Kontakt</h1>
+  </div>
+</div>
+
+<div class="contact-section">
+  <div class="contact-grid">
+
+    <!-- LEFT: INFO -->
+    <div class="contact-info">
+      <h2>Hajde da se povežemo</h2>
+      <p>Imaš pitanje, ideju, ili želiš da se uključiš u naš rad? Slobodno nam se javi — uvijek smo otvoreni za razgovor!</p>
+
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <h4>Adresa</h4>
+            <p>Lukavac, Tuzlanski kanton<br>Bosna i Hercegovina</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text">
+            <h4>Email</h4>
+            <a href="mailto:info@corlukavac.ba">info@corlukavac.ba</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-item-text">
+            <h4>Društvene mreže</h4>
+            <p>Prati nas za novosti i aktivnosti</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.facebook.com/p/UM-Centar-omladinskog-razvoja-Lukavac-61572975896391/" class="social-btn" target="_blank">
+          <img src="slika3.png" alt="Facebook"> Facebook
+        </a>
+        <a href="https://www.instagram.com/corlukavac" class="social-btn" target="_blank">
+          <img src="slika2.png" alt="Instagram"> Instagram
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="contact-form-wrap">
+      <div class="form-card" id="formCard">
+        <h3>Pošalji poruku</h3>
+        <p>Odgovaramo u roku od 24-48 sati.</p>
+
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ime</label>
+              <input type="text" id="fname" placeholder="Tvoje ime">
+            </div>
+            <div class="form-group">
+              <label>Prezime</label>
+              <input type="text" id="lname" placeholder="Tvoje prezime">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email adresa</label>
+            <input type="email" id="email" placeholder="ime@email.com">
+          </div>
+          <div class="form-group">
+            <label>Tema</label>
+            <select id="topic">
+              <option value="">Odaberi temu...</option>
+              <option>Volontiranje</option>
+              <option>Projekti i saradnja</option>
+              <option>Mediji i PR</option>
+              <option>Opće informacije</option>
+              <option>Nešto drugo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Poruka</label>
+            <textarea id="message" placeholder="Šta te zanima?"></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitForm()"><span>Pošalji poruku →</span></button>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <div class="checkmark">✅</div>
+          <h3>Hvala ti!</h3>
+          <p>Poruka je primljena. Javit ćemo se uskoro!</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="slika1.png" alt="COR Lukavac">
+      <p>Centar omladinskog razvoja Lukavac radi na razvoju mladih, aktivizmu i unapređenju zajednice.</p>
+      <div class="footer-socials" style="margin-top:24px;">
+        <a href="https://www.facebook.com/p/UM-Centar-omladinskog-razvoja-Lukavac-61572975896391/"><img src="slika3.png" alt="fb"></a>
+        <a href="https://www.instagram.com/corlukavac"><img src="slika2.png" alt="ig"></a>
+      </div>
+    </div>
+    <div>
+      <h4>Navigacija</h4>
+      <a href="index.html">Početna</a>
+      <a href="stranica4.html">Projekti</a>
+      <a href="stranica3.html">O nama</a>
+      <a href="stranica2.html">Naš tim</a>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <a href="mailto:info@corlukavac.ba">info@corlukavac.ba</a>
+      <a href="stranica5.html">Naši partneri</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 COR Lukavac</span>
+    <span>Made with <span>♥</span> za mlade Lukavca</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+let mouseX=0,mouseY=0,followerX=0,followerY=0;
+document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;cursor.style.left=mouseX+'px';cursor.style.top=mouseY+'px';});
+function animateFollower(){followerX+=(mouseX-followerX)*.12;followerY+=(mouseY-followerY)*.12;follower.style.left=followerX+'px';follower.style.top=followerY+'px';requestAnimationFrame(animateFollower);}
+animateFollower();
+document.querySelectorAll('a,button,.nav-item,.contact-item,.social-btn,input,textarea,select').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.classList.add('hovered');follower.classList.add('hovered');});el.addEventListener('mouseleave',()=>{cursor.classList.remove('hovered');follower.classList.remove('hovered');});});
+
+// SCROLL REVEAL
+const formCard=document.getElementById('formCard');
+const items=document.querySelectorAll('.contact-item,.form-card');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+items.forEach(i=>obs.observe(i));
+
+// FORM SUBMIT
+function submitForm(){
+  const fname=document.getElementById('fname').value;
+  const email=document.getElementById('email').value;
+  const message=document.getElementById('message').value;
+  if(!fname||!email||!message){
+    // Shake animation on empty fields
+    [document.getElementById('fname'),document.getElementById('email'),document.getElementById('message')].forEach(f=>{
+      if(!f.value){f.style.borderColor='#ff4d4d';f.style.animation='shake .4s ease';setTimeout(()=>{f.style.animation='';f.style.borderColor='';},500);}
+    });
+    return;
+  }
+  document.getElementById('contactForm').style.opacity='0';
+  document.getElementById('contactForm').style.transform='translateY(-10px)';
+  setTimeout(()=>{
+    document.getElementById('contactForm').style.display='none';
+    document.getElementById('formSuccess').style.display='block';
+    document.getElementById('formSuccess').style.animation='fadeIn .5s ease forwards';
+  },300);
+}
+
+// PAGE TRANSITIONS
+const transition=document.getElementById('pageTransition');
+document.querySelectorAll('a[href]').forEach(link=>{const href=link.getAttribute('href');if(!href||href.startsWith('http')||href.startsWith('#')||href.startsWith('mailto'))return;link.addEventListener('click',e=>{e.preventDefault();transition.classList.add('enter');setTimeout(()=>{window.location.href=href;},450);});});
+window.addEventListener('pageshow',()=>{transition.classList.remove('enter');transition.classList.add('exit');setTimeout(()=>transition.classList.remove('exit'),500);});
+
+// FORM INPUT ANIMATIONS
+document.querySelectorAll('input, textarea, select').forEach(input=>{
+  input.addEventListener('focus',()=>{input.parentElement.querySelector('label').style.color='var(--accent)';});
+  input.addEventListener('blur',()=>{input.parentElement.querySelector('label').style.color='';});
+});
+
+// SHAKE KEYFRAME
+const style=document.createElement('style');
+style.textContent='@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-8px);}40%,80%{transform:translateX(8px);}}'
++'@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}';
+document.head.appendChild(style);
+</script>
+</body>
+</html>

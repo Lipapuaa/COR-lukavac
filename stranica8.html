@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakoni – COR Lukavac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0b1d85;--accent:#f5c842;--dark:#0d0d0d;--white:#f8f7f3;--border:rgba(255,255,255,.08);}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;cursor:none;}
+  .cursor{width:12px;height:12px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+  .cursor-follower{width:36px;height:36px;border:1.5px solid rgba(245,200,66,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease;}
+  .cursor.hovered{width:20px;height:20px;background:white;}
+  .cursor-follower.hovered{width:56px;height:56px;border-color:var(--accent);}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(13,13,13,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05);}
+  header img:first-child{height:52px;}
+  header .socials a img{height:32px;margin-left:12px;filter:brightness(0) invert(1);opacity:.7;transition:opacity .3s,transform .3s;}
+  header .socials a img:hover{opacity:1;transform:scale(1.15);}
+
+  nav{position:fixed;top:84px;left:0;right:0;z-index:999;display:flex;justify-content:center;}
+  .nav-links{display:flex;gap:4px;background:rgba(11,29,133,.9);backdrop-filter:blur(20px);border-radius:50px;padding:6px;border:1px solid rgba(255,255,255,.1);}
+  .nav-item{position:relative;color:white;padding:8px 20px;border-radius:40px;cursor:pointer;font-size:14px;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:background .3s,color .3s;white-space:nowrap;}
+  .nav-item:hover,.nav-item.active{background:var(--accent);color:var(--dark);}
+  .dropdown-content{display:none;position:absolute;top:calc(100% + 10px);left:0;background:rgba(13,13,13,.95);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);min-width:180px;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4);}
+  .dropdown-content a{display:block;color:white;text-decoration:none;padding:12px 20px;font-size:14px;transition:background .2s,color .2s;border-bottom:1px solid rgba(255,255,255,.05);}
+  .dropdown-content a:last-child{border-bottom:none;}
+  .dropdown-content a:hover{background:var(--accent);color:var(--dark);}
+  .nav-item:hover .dropdown-content{display:block;animation:dropIn .2s ease;}
+  @keyframes dropIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+
+  /* HERO */
+  .page-hero{
+    min-height:50vh;padding-top:180px;padding-bottom:80px;
+    padding-left:40px;padding-right:40px;
+    position:relative;overflow:hidden;display:flex;align-items:flex-end;
+    background:#0d0d0d;
+  }
+  /* Paragraph lines background */
+  .lines-bg{
+    position:absolute;inset:0;
+    background:repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(11,29,133,.12) 39px,
+      rgba(11,29,133,.12) 40px
+    );
+    mask-image:linear-gradient(to bottom,transparent 0%,black 40%,black 80%,transparent 100%);
+  }
+  .hero-accent-text{
+    position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+    font-family:'Syne',sans-serif;font-size:240px;font-weight:800;
+    color:rgba(255,255,255,.025);line-height:1;pointer-events:none;
+    white-space:nowrap;letter-spacing:-0.05em;
+  }
+  .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;}
+  .hero-left .label{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+  .hero-left h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,8vw,96px);line-height:.95;}
+  .hero-right{max-width:360px;}
+  .hero-right p{color:rgba(255,255,255,.45);font-size:15px;line-height:1.7;}
+
+  /* MAIN */
+  .main-section{padding:80px 40px 120px;max-width:1200px;margin:0 auto;}
+
+  /* FEATURED LAW CARD */
+  .law-featured{
+    display:grid;grid-template-columns:1fr 1fr;
+    border:1px solid var(--border);
+    margin-bottom:2px;
+    opacity:0;transform:translateY(30px);
+    transition:opacity .7s ease,transform .7s ease;
+  }
+  .law-featured.visible{opacity:1;transform:translateY(0);}
+  .law-featured-info{padding:56px 48px;background:#0f0f0f;display:flex;flex-direction:column;justify-content:space-between;}
+  .law-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:5px 14px;border-radius:50px;
+    background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.3);
+    font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+    width:fit-content;margin-bottom:24px;
+  }
+  .law-badge::before{content:'📋';}
+  .law-featured-info h2{font-family:'Syne',sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin-bottom:16px;}
+  .law-featured-info .desc{color:rgba(255,255,255,.5);font-size:15px;line-height:1.7;margin-bottom:32px;}
+  .law-meta{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:40px;}
+  .law-meta-item{font-size:13px;color:rgba(255,255,255,.3);}
+  .law-meta-item strong{color:rgba(255,255,255,.7);display:block;font-size:14px;margin-bottom:2px;}
+  .law-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{padding:12px 24px;border-radius:50px;font-weight:600;font-size:13px;letter-spacing:.04em;text-decoration:none;transition:all .3s ease;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;}
+  .btn-primary{background:var(--accent);color:var(--dark);}
+  .btn-primary:hover{background:white;transform:translateY(-2px);box-shadow:0 10px 30px rgba(245,200,66,.3);}
+  .btn-outline{background:transparent;color:white;border:1px solid var(--border);}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* KEY POINTS SIDE */
+  .law-keypoints{padding:56px 48px;background:var(--navy);display:flex;flex-direction:column;gap:0;}
+  .keypoints-title{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:28px;}
+  .keypoint{
+    padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1);
+    display:flex;gap:16px;align-items:flex-start;
+    opacity:0;transform:translateX(20px);
+    transition:opacity .5s ease,transform .5s ease;
+  }
+  .keypoint.visible{opacity:1;transform:translateX(0);}
+  .keypoint:last-child{border-bottom:none;}
+  .keypoint-num{
+    width:28px;height:28px;border-radius:50%;flex-shrink:0;
+    background:rgba(245,200,66,.15);border:1px solid rgba(245,200,66,.3);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;color:var(--accent);
+  }
+  .keypoint-text{font-size:14px;color:rgba(255,255,255,.65);line-height:1.5;}
+  .keypoint-text strong{color:white;display:block;margin-bottom:2px;font-size:13px;}
+
+  /* MORE LAWS GRID */
+  .section-label{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:32px;margin-top:80px;}
+  .laws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+  .law-card{
+    background:#0f0f0f;border:1px solid var(--border);padding:32px;
+    transition:border-color .3s,background .3s;
+    opacity:0;transform:translateY(20px);
+    position:relative;overflow:hidden;
+  }
+  .law-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform .4s ease;
+  }
+  .law-card:hover::before{transform:scaleX(1);}
+  .law-card.visible{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease,border-color .3s,background .3s;}
+  .law-card:nth-child(2){transition-delay:.1s;}
+  .law-card:nth-child(3){transition-delay:.2s;}
+  .law-card:nth-child(4){transition-delay:.3s;}
+  .law-card:nth-child(5){transition-delay:.4s;}
+  .law-card:hover{border-color:rgba(245,200,66,.2);background:#111;}
+  .law-card-icon{font-size:28px;margin-bottom:16px;}
+  .law-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:10px;line-height:1.2;}
+  .law-card p{color:rgba(255,255,255,.4);font-size:13px;line-height:1.6;margin-bottom:20px;}
+  .law-card a{
+    font-size:12px;font-weight:600;color:var(--accent);
+    text-decoration:none;letter-spacing:.06em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:6px;
+    transition:gap .3s;
+  }
+  .law-card a:hover{gap:12px;}
+  .law-card a::after{content:'→';}
+
+  /* KULT INFO BOX */
+  .info-box{
+    margin-top:2px;
+    background:linear-gradient(135deg,rgba(11,29,133,.3) 0%,rgba(11,29,133,.1) 100%);
+    border:1px solid rgba(11,29,133,.5);
+    padding:48px;
+    display:flex;align-items:flex-start;gap:32px;
+    opacity:0;transform:translateY(20px);
+    transition:opacity .7s ease .3s,transform .7s ease .3s;
+  }
+  .info-box.visible{opacity:1;transform:translateY(0);}
+  .info-box-icon{font-size:40px;flex-shrink:0;}
+  .info-box-text h3{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;margin-bottom:10px;}
+  .info-box-text p{color:rgba(255,255,255,.5);font-size:15px;line-height:1.7;margin-bottom:20px;}
+  .info-box-links{display:flex;flex-direction:column;gap:10px;}
+  .info-link{
+    display:inline-flex;align-items:center;gap:10px;
+    color:rgba(255,255,255,.6);text-decoration:none;font-size:14px;
+    transition:color .2s;
+  }
+  .info-link:hover{color:var(--accent);}
+  .info-link::before{content:'🔗';font-size:12px;}
+
+  /* FOOTER */
+  footer{background:#080808;padding:80px 40px 40px;border-top:1px solid rgba(255,255,255,.05);}
+  .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.07);}
+  .footer-brand p{color:rgba(255,255,255,.5);line-height:1.7;margin-top:16px;max-width:300px;}
+  .footer-brand img{height:48px;filter:brightness(0) invert(1);opacity:.8;}
+  footer h4{font-family:'Syne',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+  footer a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:15px;margin-bottom:10px;transition:color .2s;}
+  footer a:hover{color:white;}
+  .footer-socials{display:flex;gap:12px;margin-top:8px;}
+  .footer-socials a img{height:28px;filter:brightness(0) invert(1);opacity:.5;transition:opacity .3s,transform .3s;display:block;margin:0;}
+  .footer-socials a:hover img{opacity:1;transform:scale(1.1);}
+  .footer-bottom{max-width:1200px;margin:30px auto 0;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.2);font-size:13px;}
+  .footer-bottom span{color:var(--accent);}
+
+  .page-transition{position:fixed;inset:0;z-index:99999;background:var(--navy);transform:translateY(100%);pointer-events:none;}
+  .page-transition.enter{animation:slideUp .5s ease forwards;}
+  .page-transition.exit{animation:slideDown .5s ease forwards;}
+  @keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+  @keyframes slideDown{from{transform:translateY(0);}to{transform:translateY(-100%);}}
+
+  @media(max-width:900px){
+    .law-featured{grid-template-columns:1fr;}
+    .laws-grid{grid-template-columns:1fr;}
+    .page-hero,.main-section{padding-left:20px;padding-right:20px;}
+    .law-featured-info,.law-keypoints{padding:32px 24px;}
+    .info-box{flex-direction:column;gap:16px;padding:32px 24px;}
+    .footer-inner{grid-template-columns:1fr;gap:40px;}
+    .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
+    .page-hero-inner{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<div class="page-transition" id="pageTransition"></div>
+
+<header>
+  <img src="slika1.png" alt="COR Lukavac">
+  <div class="socials">
+    <a href="https://www.facebook.com/p/UM-Centar-omladinskog-razvoja-Lukavac-61572975896391/" target="_blank"><img src="slika3.png" alt="Facebook"></a>
+    <a href="https://www.instagram.com/corlukavac" target="_blank"><img src="slika2.png" alt="Instagram"></a>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-links">
+    <a href="stranica6.html" class="nav-item">Novosti</a>
+    <div class="nav-item">Ko smo mi
+      <div class="dropdown-content">
+        <a href="stranica3.html">O nama</a>
+        <a href="stranica2.html">Naš tim</a>
+      </div>
+    </div>
+    <a href="stranica4.html" class="nav-item">Projekti</a>
+    <a href="stranica7.html" class="nav-item">Kontakt</a>
+    <a href="stranica8.html" class="nav-item active">Zakoni</a>
+    <a href="stranica5.html" class="nav-item">Naši partneri</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="lines-bg"></div>
+  <div class="hero-accent-text">§ § §</div>
+  <div class="page-hero-inner">
+    <div class="hero-left">
+      <p class="label">Tvoja prava, na papiru</p>
+      <h1>Zakoni<br>za mlade</h1>
+    </div>
+    <div class="hero-right">
+      <p>Postoji zakon koji obavezuje vlast da brine o tebi. Znati ga je prvi korak ka tome da ga i primijene. Ovdje smo ti sve skupili na jednom mjestu.</p>
+    </div>
+  </div>
+</div>
+
+<div class="main-section">
+
+  <!-- FEATURED: Zakon o mladima FBiH -->
+  <div class="law-featured" id="featuredLaw">
+    <div class="law-featured-info">
+      <div>
+        <div class="law-badge">Ključni zakon</div>
+        <h2>Zakon o mladima Federacije Bosne i Hercegovine</h2>
+        <p class="desc">Temeljni zakon koji definiše prava mladih, obaveze svih nivoa vlasti prema mladima i okvir za rad omladinskih organizacija u FBiH. Usvojen 2010. godine — i od tada obavezuje općine, kantone i Federaciju da planiraju i provode politike za mlade.</p>
+        <div class="law-meta">
+          <div class="law-meta-item"><strong>Usvojen</strong>2010. godina</div>
+          <div class="law-meta-item"><strong>Entitet</strong>Federacija BiH</div>
+          <div class="law-meta-item"><strong>Mladi su</strong>15–30 godina</div>
+        </div>
+      </div>
+      <div class="law-actions">
+        <a href="https://www.vijecemladih.ba/wp-content/uploads/2016/12/Zakon-o-mladima.pdf" target="_blank" class="btn btn-primary">📄 Preuzmi PDF</a>
+        <a href="https://mladi.org/storage/2023/05/zakon-o-mladima-fbih-dzepno-izdanje.pdf" target="_blank" class="btn btn-outline">📱 Džepno izdanje</a>
+        <a href="http://www.podaci.net/_gBiH/propis/Zakon_o_mladima/Z-mladim04v1036.html" target="_blank" class="btn btn-outline">🌐 Online verzija</a>
+      </div>
+    </div>
+
+    <div class="law-keypoints">
+      <p class="keypoints-title">Šta zakon kaže</p>
+
+      <div class="keypoint">
+        <div class="keypoint-num">1</div>
+        <div class="keypoint-text"><strong>Ko su "mladi"?</strong>Sve osobe od 15 do 30 godina starosti.</div>
+      </div>
+      <div class="keypoint">
+        <div class="keypoint-num">2</div>
+        <div class="keypoint-text"><strong>Pravo na informaciju</strong>Mladi imaju pravo biti pravovremeno i istinito informirani o svim pitanjima koja su od interesa za njih.</div>
+      </div>
+      <div class="keypoint">
+        <div class="keypoint-num">3</div>
+        <div class="keypoint-text"><strong>Vlast mora imati strategiju</strong>Svi nivoi vlasti — od općine do Federacije — obavezni su donijeti strategiju prema mladima.</div>
+      </div>
+      <div class="keypoint">
+        <div class="keypoint-num">4</div>
+        <div class="keypoint-text"><strong>Službenik za mlade</strong>Svaka općina i grad dužni su imati službenika/cu za pitanja mladih.</div>
+      </div>
+      <div class="keypoint">
+        <div class="keypoint-num">5</div>
+        <div class="keypoint-text"><strong>Savjet za mlade FBiH</strong>Međuresorno tijelo Vlade FBiH za koordinaciju politika — min. 50% čine predstavnici Vijeća mladih.</div>
+      </div>
+      <div class="keypoint">
+        <div class="keypoint-num">6</div>
+        <div class="keypoint-text"><strong>Participacija u budžetu</strong>Vlast mora konsultovati vijeća mladih pri usvajanju dijelova budžeta koji se tiču mladih.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MORE LAWS -->
+  <p class="section-label">Ostali relevantni zakoni i dokumenti</p>
+  <div class="laws-grid">
+
+    <div class="law-card">
+      <div class="law-card-icon">📜</div>
+      <h3>Zakon o omladinskom organizovanju RS</h3>
+      <p>Zakon koji reguliše omladinski sektor u Republici Srpskoj — sličan princip, drugačiji institucionalni okvir.</p>
+      <a href="https://www.mladi.org/bs/resursi/riznica-znanja/zakoni-o-mladima" target="_blank">Pogledaj na mladi.org</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-card-icon">📜</div>
+      <h3>Zakon o mladima Brčko distrikta BiH</h3>
+      <p>Zakonski okvir za mlade u Brčko distriktu — treći entitetski zakon koji zaokružuje sliku omladinskog sektora u BiH.</p>
+      <a href="https://www.mladi.org/bs/resursi/riznica-znanja/zakoni-o-mladima" target="_blank">Pogledaj na mladi.org</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-card-icon">📋</div>
+      <h3>Strategija prema mladima FBiH</h3>
+      <p>Dokument koji definiše strateške pravce djelovanja prema mladima. Pokrenuta je izrada nove Strategije — prati je!</p>
+      <a href="https://fbihvlada.gov.ba/bs/pokrenuta-izrada-strategije-za-mlade-federacije-bih" target="_blank">Više na fbihvlada.gov.ba</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-card-icon">🇪🇺</div>
+      <h3>EU Youth Strategy 2019–2027</h3>
+      <p>Evropska strategija za mlade koja daje okvir za omladinske politike u EU — korisno za razumijevanje smjera gdje BiH treba ići.</p>
+      <a href="https://youth.ec.europa.eu/policy/youth-strategy_en" target="_blank">Europa.eu</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-card-icon">📊</div>
+      <h3>Analiza implementacije Zakona o mladima FBiH</h3>
+      <p>Istraživanje iz 2019. koje pokazuje koliko se zakon zaista i provodi u praksi — spoiler: ima prostora za napredak.</p>
+      <a href="https://storage.bljesak.info/document/317/original/Analiza%20Zakona%20o%20mladima%20FBiH_2019..pdf" target="_blank">Preuzmi analizu (PDF)</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-card-icon">📚</div>
+      <h3>Vodič kroz Zakon o mladima FBiH</h3>
+      <p>Institut KULT je izradio vodič koji objašnjava zakon na razumljiv način — idealno za svakoga ko želi znati svoja prava bez pravničkog rječnika.</p>
+      <a href="https://mladi.org/storage/2023/05/zakon-o-mladima-fbih-dzepno-izdanje.pdf" target="_blank">Džepno izdanje (PDF)</a>
+    </div>
+
+  </div>
+
+  <!-- KULT INFO BOX -->
+  <div class="info-box" id="kultBox">
+    <div class="info-box-icon">💡</div>
+    <div class="info-box-text">
+      <h3>Gdje naći sve zakone na jednom mjestu?</h3>
+      <p>Institut za razvoj mladih KULT vodi sveobuhvatnu bazu zakona koji se tiču mladih — od BiH do EU, na bosanskom i engleskom jeziku. Ako tražiš nešto specifično, ovo je pravo mjesto.</p>
+      <div class="info-box-links">
+        <a href="https://www.mladi.org/bs/resursi/riznica-znanja/zakoni-o-mladima" target="_blank" class="info-link">mladi.org — Zakoni o mladima (kompletna baza)</a>
+        <a href="https://www.vijecemladih.ba" target="_blank" class="info-link">vijecemladih.ba — Vijeće mladih FBiH</a>
+        <a href="http://www.podaci.net/_gBiH/propis/Zakon_o_mladima/Z-mladim04v1036.html" target="_blank" class="info-link">podaci.net — Online tekst Zakona o mladima FBiH</a>
+        <a href="https://www.fbihvlada.gov.ba" target="_blank" class="info-link">fbihvlada.gov.ba — Vlada Federacije BiH</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="slika1.png" alt="COR Lukavac">
+      <p>Centar omladinskog razvoja Lukavac radi na razvoju mladih, aktivizmu i unapređenju zajednice.</p>
+      <div class="footer-socials" style="margin-top:24px;">
+        <a href="https://www.facebook.com/p/UM-Centar-omladinskog-razvoja-Lukavac-61572975896391/"><img src="slika3.png" alt="fb"></a>
+        <a href="https://www.instagram.com/corlukavac"><img src="slika2.png" alt="ig"></a>
+      </div>
+    </div>
+    <div>
+      <h4>Navigacija</h4>
+      <a href="index.html">Početna</a>
+      <a href="stranica4.html">Projekti</a>
+      <a href="stranica3.html">O nama</a>
+      <a href="stranica2.html">Naš tim</a>
+      <a href="stranica7.html">Kontakt</a>
+    </div>
+    <div>
+      <h4>Korisni linkovi</h4>
+      <a href="https://www.mladi.org/bs/resursi/riznica-znanja/zakoni-o-mladima" target="_blank">mladi.org — Zakoni</a>
+      <a href="https://www.vijecemladih.ba" target="_blank">Vijeće mladih FBiH</a>
+      <a href="stranica5.html">Naši partneri</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 COR Lukavac</span>
+    <span>Made with <span>♥</span> za mlade Lukavca</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+let mouseX=0,mouseY=0,followerX=0,followerY=0;
+document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;cursor.style.left=mouseX+'px';cursor.style.top=mouseY+'px';});
+function animateFollower(){followerX+=(mouseX-followerX)*.12;followerY+=(mouseY-followerY)*.12;follower.style.left=followerX+'px';follower.style.top=followerY+'px';requestAnimationFrame(animateFollower);}
+animateFollower();
+document.querySelectorAll('a,button,.nav-item,.law-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('hovered');follower.classList.add('hovered');});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('hovered');follower.classList.remove('hovered');});
+});
+
+// SCROLL REVEAL
+const revealEls=document.querySelectorAll('.law-featured,.law-card,.keypoint,.info-box');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+revealEls.forEach(el=>obs.observe(el));
+
+// PAGE TRANSITIONS
+const transition=document.getElementById('pageTransition');
+document.querySelectorAll('a[href]').forEach(link=>{
+  const href=link.getAttribute('href');
+  if(!href||href.startsWith('http')||href.startsWith('#')||href.startsWith('mailto'))return;
+  link.addEventListener('click',e=>{e.preventDefault();transition.classList.add('enter');setTimeout(()=>{window.location.href=href;},450);});
+});
+window.addEventListener('pageshow',()=>{transition.classList.remove('enter');transition.classList.add('exit');setTimeout(()=>transition.classList.remove('exit'),500);});
+
+// LAW CARD HOVER SUBTLE TILT
+document.querySelectorAll('.law-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-.5;
+    const y=(e.clientY-rect.top)/rect.height-.5;
+    card.style.transform=`perspective(800px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';});
+});
+</script>
+</body>
+</html>
